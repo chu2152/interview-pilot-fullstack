@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>面试模拟官 InterviewPilot</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home"><span class="brand-mark">IP</span><span><strong>面试模拟官</strong><small>InterviewPilot</small></span></a>
+    <nav><a href="#home">首页</a><a href="#sim">模拟面试室</a><a href="#bank">题库中心</a><a href="#reports">复盘报告</a><a href="#api">API接口</a></nav>
+    <div class="auth-area"><span id="userBadge"></span><button id="loginOpenBtn" class="btn ghost">登录 / 注册</button><button id="logoutBtn" class="btn ghost hidden">退出</button></div>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <div><p class="eyebrow">InterviewPilot Static</p><h1>面试模拟官</h1><p class="subtitle">企业面试 × 考公面试 × 考研复试，一站式模拟训练平台。</p><div class="hero-actions"><a class="btn primary" href="#sim">开始模拟</a><a class="btn ghost" href="#api">查看 API</a></div></div>
+        <div class="hero-card"><h2>新版能力</h2><div class="feature-grid"><div><b>🎙 语音输入</b><span>浏览器识别语音并写入回答框</span></div><div><b>🔌 API 接口</b><span>题库、评分、追问、报告均有接口</span></div><div><b>👤 账号系统</b><span>注册、登录、保存个人报告</span></div><div><b>🤖 本地评分</b><span>关键词规则评分，可扩展接入大模型</span></div></div></div>
+      </div>
+      <div class="module-row"><article><h3>企业面试</h3><p>覆盖自我介绍、项目经历、岗位理解、案例分析。</p></article><article><h3>考公面试</h3><p>覆盖综合分析、组织管理、人际沟通、应急应变。</p></article><article><h3>考研面试</h3><p>覆盖中文自我介绍、英语问答、专业课问答、研究计划。</p></article></div>
+    </section>
+
+    <section id="sim" class="page">
+      <div class="layout">
+        <aside class="panel settings"><h2>训练设置</h2><label>面试类型<select id="modeSelect"><option value="enterprise">企业面试</option><option value="public">考公面试</option><option value="postgrad">考研面试</option></select></label><label>目标方向<select id="targetSelect"></select></label><label>难度<select id="difficultySelect"><option value="all">全部难度</option><option value="基础">基础</option><option value="中等">中等</option><option value="较难">较难</option></select></label><button id="startBtn" class="btn primary full">开始模拟</button></aside>
+        <section class="panel room"><div class="room-head"><div><strong id="progressText">尚未开始</strong><small id="questionMeta">请选择训练设置</small></div><button id="voiceBtn" class="btn voice">🎙 开始语音输入</button></div><div id="questionBox" class="question-box">点击"开始模拟"后，这里会出现面试题。</div><label>我的回答<textarea id="answerInput" rows="8" placeholder="可以点击语音输入，也可以直接键盘输入。"></textarea></label><div class="actions"><button id="submitBtn" class="btn primary">提交评分</button><button id="followBtn" class="btn ghost">生成追问</button><button id="nextBtn" class="btn ghost">下一题</button><button id="finishBtn" class="btn danger">保存报告</button></div><div id="feedbackBox"></div></section>
+      </div>
+    </section>
+
+    <section id="bank" class="page"><div class="panel"><h2>题库中心</h2><div class="toolbar"><select id="bankMode"><option value="all">全部类型</option><option value="enterprise">企业面试</option><option value="public">考公面试</option><option value="postgrad">考研面试</option></select><input id="bankSearch" placeholder="搜索题目、行业、专业、题型" /></div></div><div id="questionList" class="question-list"></div></section>
+
+    <section id="reports" class="page"><div class="panel"><h2>我的复盘报告</h2><p class="muted">登录后可保存并查看个人训练报告。</p></div><div id="reportList" class="question-list"></div></section>
+
+    <section id="api" class="page"><div class="panel"><h2>API 接口说明</h2><p class="muted">本项目已将题库、账号、评分、追问和报告保存封装为接口。纯前端版在浏览器端实现全部逻辑，数据存储在 localStorage。</p><div class="api-list"><code>POST /api/auth/register — 账号注册</code><code>POST /api/auth/login — 账号登录</code><code>GET /api/auth/me — 获取当前用户</code><code>GET /api/questions — 题库查询</code><code>POST /api/interview/start — 开始模拟</code><code>POST /api/interview/score — 提交评分</code><code>POST /api/ai/followup — 生成追问</code><code>GET /api/reports — 查看报告</code><code>POST /api/reports — 保存报告</code><code>DELETE /api/reports/:id — 删除报告</code></div><div id="apiStatus"></div></div></section>
+  </main>
+
+  <dialog id="authDialog"><form method="dialog" class="auth-card"><button class="close" value="cancel">×</button><h2>账号登录 / 注册</h2><label>用户名<input id="usernameInput" placeholder="请输入用户名" /></label><label>密码<input id="passwordInput" type="password" placeholder="至少 6 位" /></label><div class="actions"><button id="loginBtn" class="btn primary" type="button">登录</button><button id="registerBtn" class="btn ghost" type="button">注册</button></div><p id="authMsg" class="muted"></p></form></dialog>
+  <script src="./js/app.js"></script>
+</body>
+</html>
